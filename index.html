@@ -3,213 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VONIX — By BRGS</title>
+  <title>VONIX - By BRGS</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#d4af37" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
-    :root {
-      --bg: #080d1a;
-      --card: #111b33;
-      --gold: #f5c451;
-      --gold-soft: #ffe8a3;
-      --text: #f3f6ff;
-      --muted: #9fb0d4;
-      --accent: #7c5cff;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top, #18274d, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .app { max-width: 920px; margin: 0 auto; }
-    .header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      background: rgba(17, 27, 51, 0.9); border: 1px solid rgba(245, 196, 81, 0.35);
-      border-radius: 16px; padding: 16px 20px;
-    }
-    .brand h1 { margin: 0; color: var(--gold); letter-spacing: 1px; font-size: 24px; }
-    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .wallet {
-      background: rgba(245, 196, 81, 0.12); border: 1px solid var(--gold);
-      padding: 10px 14px; border-radius: 12px; font-weight: 700; color: var(--gold-soft);
-    }
-    .tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
-    .tab {
-      background: var(--card); color: var(--text); border: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
-    }
-    .tab.active { background: var(--gold); color: #080d1a; border-color: var(--gold); }
-    .panel {
-      display: none; background: rgba(17, 27, 51, 0.85);
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 18px;
-    }
-    .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .card {
-      background: #0c1426; border: 1px solid rgba(245, 196, 81, 0.25);
-      border-radius: 14px; padding: 14px;
-    }
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: rgba(245,196,81,0.18); color: var(--gold-soft);
-      border: 1px solid var(--gold); margin-bottom: 8px;
-    }
-    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-    .seat {
-      background: #0b1222; border: 1px dashed rgba(245,196,81,0.45);
-      border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;
-    }
-    .seat.active { border-style: solid; box-shadow: 0 0 14px rgba(245,196,81,0.35); }
-    button.btn {
-      background: linear-gradient(135deg, var(--gold), #d99b1e);
-      color: #080d1a; border: none; border-radius: 10px; padding: 9px 14px;
-      font-weight: 700; cursor: pointer; margin-top: 8px;
-    }
-    .chat-box { max-height: 180px; overflow-y: auto; background: #090f1d; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
-    .chat-row { display: flex; gap: 8px; }
-    input {
-      flex: 1; background: #090f1d; color: var(--text); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px; padding: 10px 12px;
-    }
+    :root { --bg:#091022; --card:#111b33; --gold:#d4af37; --text:#f3f6ff; --muted:#9fb0d4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding:16px; }
+    .box { max-width:520px; margin:0 auto; background:var(--card); border:1px solid rgba(212,175,55,.35); border-radius:16px; padding:20px; }
+    h1 { margin:0 0 6px; color:var(--gold); }
+    p { margin:0 0 14px; color:var(--muted); }
+    .btn { display:inline-block; background:var(--gold); color:#091022; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:10px; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="brand">
-        <h1>VONIX</h1>
-        <p>By BRGS Enterprises • Owner: BR BHANU • Voice Chat &amp; Party Rooms</p>
-      </div>
-      <div class="wallet">Coins: <span id="coins">5000</span></div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="openTab('lobby', this)">Lobby</button>
-      <button class="tab" onclick="openTab('room', this)">Live Room</button>
-      <button class="tab" onclick="openTab('frames', this)">Frames &amp; Badges</button>
-    </div>
-
-    <div id="lobby" class="panel active">
-      <h3>Active Party Rooms</h3>
-      <div class="grid">
-        <div class="card">
-          <span class="badge">OWNER BR BHANU</span>
-          <h4>Royal Mehfil Room</h4>
-          <p style="color:var(--muted);font-size:13px;">Host: BR BHANU • 7/9 Seats</p>
-          <button class="btn" onclick="joinRoom('Royal Mehfil Room')">Join Room</button>
-        </div>
-        <div class="card">
-          <span class="badge">AGENCY</span>
-          <h4>Coins &amp; Agency Hub</h4>
-          <p style="color:var(--muted);font-size:13px;">Host: Agency Desk • 5/9 Seats</p>
-          <button class="btn" onclick="joinRoom('Coins & Agency Hub')">Join Room</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="room" class="panel">
-      <h3 id="roomTitle">Royal Mehfil Room</h3>
-      <p style="color:var(--muted);font-size:13px;">Active Frame: <strong id="activeRole">OWNER BR BHANU</strong></p>
-      <div class="seats" id="seats"></div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="chat-row">
-        <input id="chatInput" placeholder="Message likhein..." />
-        <button class="btn" style="margin-top:0" onclick="sendMsg()">Send</button>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" onclick="sendGift('Gold Rose', 50)">Gift Gold Rose (50)</button>
-        <button class="btn" onclick="sendGift('Royal Crown', 250)">Gift Crown (250)</button>
-      </div>
-    </div>
-
-    <div id="frames" class="panel">
-      <h3>Role Frames &amp; Badges</h3>
-      <div class="grid" id="frameGrid"></div>
-    </div>
+  <div class="box">
+    <h1>VONIX</h1>
+    <p>By BRGS Enterprises • Voice Chat &amp; Party Rooms</p>
+    <a class="btn" href="#lobby">Open Lobby</a>
   </div>
-
   <script>
-    const roles = [
-      'OWNER BR BHANU', 'SUPER ADMIN', 'GLOBAL MANAGER',
-      'ADMIN', 'AGENCY', 'BD', 'COINS SELLER', 'MANAGER'
-    ];
-    let coins = 5000;
-    let currentRole = roles[0];
-
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    function joinRoom(name) {
-      document.getElementById('roomTitle').textContent = name;
-      openTab('room', document.querySelectorAll('.tab')[1]);
-      addChat('System', name + ' mein aapka swagat hai.');
-    }
-
-    function renderSeats() {
-      const box = document.getElementById('seats');
-      box.innerHTML = '';
-      for (let i = 1; i <= 8; i++) {
-        const div = document.createElement('div');
-        div.className = 'seat' + (i === 1 ? ' active' : '');
-        div.innerHTML = `<div style="font-size:12px;color:var(--gold)">Seat ${i}</div><div style="font-size:11px;color:var(--muted)">${i === 1 ? currentRole : 'Tap to speak'}</div>`;
-        div.onclick = () => {
-          document.querySelectorAll('.seat').forEach(s => s.classList.remove('active'));
-          div.classList.add('active');
-          addChat(currentRole, `Seat ${i} par mic on kiya.`);
-        };
-        box.appendChild(div);
-      }
-    }
-
-    function renderFrames() {
-      const grid = document.getElementById('frameGrid');
-      grid.innerHTML = '';
-      roles.forEach(r => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `<span class="badge">${r}</span><p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Gold &amp; Navy Frame</p><button class="btn" onclick="equipRole('${r}')">${currentRole === r ? 'Equipped' : 'Equip Frame'}</button>`;
-        grid.appendChild(card);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-
-    function equipRole(r) {
-      currentRole = r;
-      document.getElementById('activeRole').textContent = r;
-      renderSeats();
-      renderFrames();
-    }
-
-    function addChat(user, text) {
-      const box = document.getElementById('chatBox');
-      const p = document.createElement('div');
-      p.style.marginBottom = '6px';
-      p.innerHTML = `<strong style="color:var(--gold)">[${user}]</strong> ${text}`;
-      box.appendChild(p);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function sendMsg() {
-      const inp = document.getElementById('chatInput');
-      if (!inp.value.trim()) return;
-      addChat(currentRole, inp.value.trim());
-      inp.value = '';
-    }
-
-    function sendGift(gift, cost) {
-      if (coins < cost) return alert('Coins kam hain.');
-      coins -= cost;
-      document.getElementById('coins').textContent = coins;
-      addChat(currentRole, `ne ${gift} bheja (-${cost} coins)!`);
-    }
-
-    renderSeats();
-    renderFrames();
-    addChat('System', 'VONIX room ready hai.');
   </script>
 </body>
 </html>
