@@ -1,6 +1,7 @@
 {
   "name": "VONIX",
   "short_name": "VONIX",
+  "description": "VONIX Voice Chat & Party Room App by BRGS Enterprises",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
